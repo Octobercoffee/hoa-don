@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thông tin xuất hóa đơn</title>
+<meta name="claude:search" content="Trang tiếng Việt để khách nhập thông tin công ty khi cần xuất hóa đơn. Khách gõ mã số thuế, bấm kính lúp, tên đơn vị và địa chỉ tự hiện ra, điền thêm email và số bill rồi bấm Done. Một cột gọn trên nền trắng, dùng tốt trên điện thoại.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fbf'/%3E%3Cpath d='M9 6h14v20l-3.5-2-3.5 2-3.5-2L9 26z' fill='%23fff'/%3E%3Cpath d='M12.5 11.5h7M12.5 16h7' stroke='%231f3fbf' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--nen:#fff;--chu:#14161c;--nhat:#5a6072;--o:#f2f3f7;--vien:#dcdfe8;--chinh:#1f3fbf;--chinh2:#17309a;--tren:#fff;--loi:#c4161c;--loi-nen:#fdf0f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--nen:#12141a;--chu:#f1f2f6;--nhat:#a6acbd;--o:#1e212b;--vien:#343948;--chinh:#8ea6ff;--chinh2:#a9bcff;--tren:#0d1230;--loi:#ff8a88;--loi-nen:#331b1e}}
+:root[data-theme=dark]{color-scheme:dark;--nen:#12141a;--chu:#f1f2f6;--nhat:#a6acbd;--o:#1e212b;--vien:#343948;--chinh:#8ea6ff;--chinh2:#a9bcff;--tren:#0d1230;--loi:#ff8a88;--loi-nen:#331b1e}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+main{max-width:460px;margin:0 auto;padding:30px 20px 40px}
+h1{margin:0 0 24px;font-size:30px;line-height:1.12;font-weight:750;letter-spacing:-.015em;outline:0}
+label{display:block;margin:0 0 6px;font-size:15px;font-weight:600}
+input,textarea,button{font:inherit;color:inherit;margin:0}
+input,textarea{display:block;width:100%;min-height:52px;padding:13px 14px;border:1.5px solid var(--vien);border-radius:12px;background:var(--o);font-size:17px;line-height:1.4;resize:none;overflow:hidden;outline:0;transition:border-color .15s,background .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{border-color:var(--chinh);background:var(--nen);box-shadow:0 0 0 3px color-mix(in srgb,var(--chinh) 18%,transparent)}
+.o{margin-bottom:18px}
+.nhan{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--nhat)}
+.nhan:empty{display:none}
+.nhan button{padding:4px 0;border:0;background:none;color:var(--chinh);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hong input,.hong textarea{border-color:var(--loi);background:var(--loi-nen)}
+.hong .nhan,#nhan-gui{color:var(--loi);font-weight:550}
+.moi textarea{animation:moi .9s ease-out}
+@keyframes moi{from{background:color-mix(in srgb,var(--chinh) 24%,var(--o))}}
+.tim{position:relative}
+#mst{padding-right:66px;font-size:20px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#tim{position:absolute;right:5px;top:5px;bottom:5px;width:52px;padding:0;border:0;border-radius:9px;background:var(--chinh);color:var(--tren);cursor:pointer;touch-action:manipulation;transition:background .15s,transform .1s}
+#tim svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#tim .quay,#done .quay{display:none;width:22px;height:22px;margin:auto;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:quay .7s linear infinite}
+.dang svg{display:none!important}.dang .quay{display:block!important}
+@keyframes quay{to{transform:rotate(1turn)}}
+#done{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:26px;padding:0 20px;border:0;border-radius:12px;background:var(--chinh);color:var(--tren);font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:background .15s,transform .1s}
+#done .quay{margin:0;display:none}
+#tim:active,#done:active{transform:scale(.98)}
+@media(hover:hover){#tim:hover,#done:hover{background:var(--chinh2)}}
+button:focus-visible{outline:3px solid var(--chinh);outline-offset:3px;border-radius:9px}
+#nhan-gui{margin-top:12px;text-align:center}
+.bay{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
+#thu{margin:18px 0 0;font-size:14px;color:var(--nhat);text-align:center}
+#xong svg{display:block;width:64px;height:64px;margin:10px 0 18px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#xong circle{fill:var(--chinh)}#xong path{stroke:var(--tren);stroke-width:5;stroke-dasharray:44;animation:ve .45s .1s ease-out backwards}
+@keyframes ve{from{stroke-dashoffset:44}}
+#xong h1{margin-bottom:8px}
+#xong p{margin:0;overflow-wrap:anywhere}
+dl{margin:24px 0 0;border-top:1px solid var(--vien)}
+dl div{padding:11px 0;border-bottom:1px solid var(--vien)}
+dt{font-size:14px;color:var(--nhat)}dd{margin:1px 0 0;font-weight:600;overflow-wrap:anywhere}
+#sua{width:100%;min-height:52px;margin-top:24px;border:1.5px solid var(--vien);border-radius:12px;background:none;font-weight:600;cursor:pointer}
+@media(min-width:700px){main{padding-top:9vh}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}#tim .quay,#done .quay{animation-duration:1.5s!important}}
+</style>
+</head>
+<body>
+<main id="khach">
+  <h1>Thông tin xuất hóa đơn</h1>
+  <form id="phieu" novalidate>
+    <div class="o" id="o-mst">
+      <label for="mst">Mã số thuế</label>
+      <div class="tim">
+        <input id="mst" name="mst" type="text" inputmode="numeric" enterkeyhint="search" autocomplete="off" maxlength="20" aria-describedby="nhan-mst">
+        <button type="button" id="tim" aria-label="Tìm theo mã số thuế"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="quay"></span></button>
+      </div>
+      <p class="nhan" id="nhan-mst" role="status">Bấm kính lúp, tên và địa chỉ sẽ tự hiện ra.</p>
+    </div>
+    <div class="o" id="o-ten"><label for="ten">Tên đơn vị</label><textarea id="ten" name="ten" rows="1" autocomplete="organization" maxlength="300" aria-describedby="nhan-ten"></textarea><p class="nhan" id="nhan-ten" role="alert"></p></div>
+    <div class="o" id="o-dia"><label for="dia">Địa chỉ</label><textarea id="dia" name="dia" rows="1" autocomplete="off" maxlength="500" aria-describedby="nhan-dia"></textarea><p class="nhan" id="nhan-dia" role="alert"></p></div>
+    <div class="o" id="o-email"><label for="email">Email nhận hóa đơn</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-describedby="nhan-email"><p class="nhan" id="nhan-email" role="alert"></p></div>
+    <div class="o" id="o-bill"><label for="bill">Số bill</label><input id="bill" name="bill" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="40" aria-describedby="nhan-bill"><p class="nhan" id="nhan-bill">Số in trên bill của bạn, để quán xuất đúng đơn.</p></div>
+    <input class="bay" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="done"><span class="quay"></span><span id="chu-done">Done</span></button>
+    <p class="nhan" id="nhan-gui" role="alert"></p>
+  </form>
+  <p id="thu" hidden>Bản xem thử: tra ra dữ liệu mẫu, bấm Done chưa gửi đi đâu.</p>
+</main>
+<main id="xong" hidden>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33.5 28.5 43 46 24"/></svg>
+  <h1 tabindex="-1">Đã gửi</h1>
+  <p id="loi-xong"></p>
+  <dl id="tom"></dl>
+  <button type="button" id="sua">Sửa thông tin</button>
+</main>
+<noscript><p style="padding:20px">Trang này cần bật JavaScript. Bạn đưa mã số thuế và email cho thu ngân giúp nhé.</p></noscript>
+<script>
+{
+// ===== Điền link ứng dụng web của Apps Script vào đây. Để trống là bản xem thử =====
+const MAY_CHU = '';
+
+const $ = (i) => document.getElementById(i), O = { mst: $('mst'), ten: $('ten'), dia: $('dia'), email: $('email'), bill: $('bill') };
+const THU = !MAY_CHU, HE = [31, 29, 23, 19, 17, 13, 7, 5, 3], MIEN = ['gmail.com', 'yahoo.com', 'yahoo.com.vn', 'outlook.com', 'hotmail.com', 'icloud.com'];
+const GOC = { mst: $('nhan-mst').textContent, bill: $('nhan-bill').textContent };
+let maGui = '', suaLai = false, dangTra = null, daTra = '';
+
+const so = (s) => String(s).replace(/\D/g, '');
+/** Đơn vị 10 số, chi nhánh 13 số, cá nhân và hộ kinh doanh dùng số định danh 12 số. Số thứ mười là số kiểm tra. */
+function xet(s) {
+  const m = so(s), n = m.length, sai = n !== 12 && n >= 10 && 10 - (HE.reduce((t, h, i) => t + h * m[i], 0) % 11) !== +m[9];
+  return { n, sai, du: n === 10 || n === 12 || n === 13, ma: n === 13 ? m.slice(0, 10) + '-' + m.slice(10) : m };
+}
+function nhan(i, chu, hong) { $('o-' + i).classList.toggle('hong', !!hong); $('nhan-' + i).textContent = chu || GOC[i] || ''; O[i].setAttribute('aria-invalid', hong ? 'true' : 'false'); }
+function gian(e) { e.style.height = 'auto'; e.style.height = e.scrollHeight + 3 + 'px'; }
+
+function goi(url, ms, them) {
+  const c = new AbortController(), h = setTimeout(() => c.abort(), ms);
+  return fetch(url, Object.assign({ signal: c.signal, credentials: 'omit' }, them)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { clearTimeout(h); return j; }, (e) => { clearTimeout(h); throw e; });
+}
+// Hai nguồn tra cứu công khai, gọi thẳng từ điện thoại của khách
+const NGUON = [
+  [(m) => 'https://api.vietqr.io/v2/business/' + m, (j) => j.code === '00' && j.data && [j.data.name, j.data.address]],
+  [(m) => 'https://esgoo.net/api-mst/' + m + '.htm', (j) => +j.error === 0 && j.data && [j.data.ten, j.data.dc]],
+];
+const gon = (s) => (s && s !== 'null' ? String(s).replace(/\s+/g, ' ').replace(/(\s*,)+/g, ',').trim() : '');
+/** Hỏi nguồn đầu; nó lỗi hoặc chậm quá một giây thì hỏi thêm nguồn sau. Nguồn nào ra trước thì dùng. */
+function hoiNguon(ma) {
+  return new Promise((xong) => {
+    let i = 0, cho = 0, khong = 0, hen = 0, thay = false;
+    const them = () => {
+      clearTimeout(hen); if (thay) return; if (i >= NGUON.length) { if (!cho) xong({ ok: false, loi: khong ? 'khong-thay' : 'ban', chac: khong === NGUON.length }); return; }
+      const [url, doc] = NGUON[i++]; cho++; hen = setTimeout(them, 1000);
+      goi(url(ma), 7000).then((j) => { const d = doc(j); if (d && gon(d[0])) { thay = true; xong({ ok: true, ten: gon(d[0]), diaChi: gon(d[1]) }); } else khong++; }).catch(() => {}).then(() => { cho--; them(); });
+    };
+    them();
+  });
+}
+async function hoiMa(ma) {
+  if (THU) { await new Promise((r) => setTimeout(r, 900)); return { ok: true, ten: 'CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ MẪU', diaChi: 'Số 1 Đường Ví Dụ, Phường Mẫu, Thành phố Hồ Chí Minh' }; }
+  const k = await hoiNguon(ma); if (k.ok || k.chac) return k;
+  try { const m = await goi(MAY_CHU + '?mst=' + encodeURIComponent(ma), 20000); return m.ok ? m : k.loi === 'khong-thay' ? k : m; } catch (e) { return k; } // nhờ máy chủ tra giúp
+}
+async function tra() {
+  const x = xet(O.mst.value); if (dangTra) return false;
+  if (!x.du) { nhan('mst', x.n ? (x.n < 10 ? 'Mã số thuế có 10 số, còn thiếu ' + (10 - x.n) + ' số.' : 'Mã số thuế có 10 số, hoặc 13 số nếu là chi nhánh.') : 'Bạn nhập mã số thuế trước nhé.', true); O.mst.focus(); return false; }
+  dangTra = x.ma; $('tim').classList.add('dang'); $('phieu').setAttribute('aria-busy', 'true'); nhan('mst', 'Đang tìm…'); O.mst.blur();
+  const k = await hoiMa(x.ma); dangTra = null; $('tim').classList.remove('dang'); $('phieu').removeAttribute('aria-busy');
+  if (xet(O.mst.value).ma !== x.ma) { nhan('mst'); return false; }
+  if (!k || !k.ok) {
+    if (k && k.loi === 'khong-thay') { nhan('mst', x.sai ? 'Không thấy mã này, có vẻ nhầm một số. Bạn xem lại giúp.' : 'Không thấy mã này. Bạn xem lại số, hoặc tự điền bên dưới.', true); O.mst.focus(); }
+    else { nhan('mst', 'Chưa tra được lúc này. Bạn tự điền tên và địa chỉ giúp nhé.'); O.ten.focus(); }
+    return false;
+  }
+  daTra = x.ma; nhan('mst', 'Đã tìm thấy. Nếu chưa đúng, bạn sửa ngay bên dưới.');
+  [['ten', k.ten], ['dia', k.diaChi]].forEach(([i, v]) => { O[i].value = v || ''; gian(O[i]); nhan(i); const c = $('o-' + i).classList; c.remove('moi'); void $('o-' + i).offsetWidth; c.add('moi'); });
+  (k.diaChi ? (O.email.value ? O.bill : O.email) : O.dia).focus(); return true;
+}
+
+function gocMail(v) { // gmial.com -> gmail.com
+  const [ten, mien] = v.split('@'); if (!mien || MIEN.includes(mien)) return '';
+  const kc = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const g = MIEN.find((m) => kc(mien, m) <= 2 && mien.length > 5); return g ? ten + '@' + g : '';
+}
+const laMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+function soat() {
+  const x = xet(O.mst.value), v = {}; for (const i in O) v[i] = O[i].value.replace(/\s+/g, ' ').trim();
+  const L = [];
+  if (!x.du) L.push(['mst', x.n ? 'Mã số thuế chưa đủ số.' : 'Bạn nhập mã số thuế nhé.']);
+  if (!v.ten) L.push(['ten', 'Bạn điền tên đơn vị nhé.']);
+  if (!v.dia) L.push(['dia', 'Bạn điền địa chỉ nhé.']);
+  if (!laMail(v.email)) L.push(['email', v.email ? 'Email chưa đúng, bạn xem lại giúp.' : 'Bạn điền email để nhận hóa đơn.']);
+  if (!v.bill) L.push(['bill', 'Bạn điền số bill để quán xuất đúng đơn.']);
+  for (const i in O) { const l = L.find((a) => a[0] === i); if (l) nhan(i, l[1], true); else if (i !== 'mst' || $('o-mst').classList.contains('hong')) nhan(i); }
+  if (L.length) { O[L[0][0]].focus(); return null; }
+  return { mst: x.ma, ten: v.ten, diaChi: v.dia, email: v.email, bill: v.bill };
+}
+async function gui(d) {
+  if (THU) { await new Promise((r) => setTimeout(r, 1100)); return { ok: true }; }
+  const than = JSON.stringify(d); // chữ thuần để trình duyệt khỏi hỏi trước, máy chủ Google không trả lời kiểu hỏi đó
+  for (let lan = 0; ; lan++) { try { return await goi(MAY_CHU, 30000, { method: 'POST', body: than }); } catch (e) { if (lan) return { ok: false, loi: 'mang' }; await new Promise((r) => setTimeout(r, 900)); } }
+}
+$('phieu').addEventListener('submit', async (e) => {
+  e.preventDefault(); if ($('done').classList.contains('dang') || dangTra) return; $('nhan-gui').textContent = '';
+  // Gõ mã xong bấm Done luôn mà chưa tra: tra giúp, để khách xem lại rồi bấm lần nữa
+  if (xet(O.mst.value).du && !O.ten.value.trim() && !O.dia.value.trim() && daTra !== xet(O.mst.value).ma) { await tra(); return; }
+  const d = soat(); if (!d) return;
+  maGui = maGui || Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  $('done').classList.add('dang'); $('chu-done').textContent = 'Đang gửi';
+  const k = await gui(Object.assign({ ma: maGui, sua: suaLai, web: $('phieu').web.value }, d));
+  $('done').classList.remove('dang'); $('chu-done').textContent = 'Done';
+  if (!k || !k.ok) { $('nhan-gui').textContent = k && k.loi === 'mang' ? 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm Done lần nữa.' : 'Quán chưa nhận được. Bạn thử lại sau ít phút, hoặc đưa màn hình này cho thu ngân.'; return; }
+  maGui = ''; $('loi-xong').textContent = 'Hóa đơn sẽ được gửi về ' + d.email + '.';
+  $('tom').replaceChildren(...[['Số bill', d.bill], ['Mã số thuế', d.mst], ['Tên đơn vị', d.ten], ['Địa chỉ', d.diaChi]].map(([a, b]) => { const o = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; o.append(t, v); return o; }));
+  $('khach').hidden = true; $('xong').hidden = false; scrollTo(0, 0); $('xong').querySelector('h1').focus();
+});
+$('sua').addEventListener('click', () => { suaLai = true; $('xong').hidden = true; $('khach').hidden = false; scrollTo(0, 0); [O.ten, O.dia].forEach(gian); O.mst.focus(); });
+$('tim').addEventListener('click', tra);
+O.mst.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tra(); } });
+O.mst.addEventListener('input', () => { const v = O.mst.value, sach = v.replace(/[^\d-]/g, ''); if (sach !== v) O.mst.value = sach; if ($('o-mst').classList.contains('hong') || daTra) nhan('mst'); });
+for (const i of ['ten', 'dia']) { O[i].addEventListener('input', () => gian(O[i])); O[i].addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); (i === 'ten' ? O.dia : O.email).focus(); } }); }
+for (const i of ['ten', 'dia', 'email', 'bill']) O[i].addEventListener('input', () => $('o-' + i).classList.contains('hong') && nhan(i));
+O.email.addEventListener('blur', () => { const v = O.email.value.trim(), g = laMail(v) && gocMail(v); if (!g) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.onclick = () => { O.email.value = g; nhan('email'); O.bill.focus(); }; $('nhan-email').replaceChildren('Có phải bạn muốn ghi ', b, '?'); });
+
+// Link có sẵn số bill (?bill=00123) thì điền luôn cho khách
+const b0 = new URLSearchParams(location.search).get('bill'); if (b0) O.bill.value = b0.slice(0, 40);
+$('thu').hidden = !THU; addEventListener('resize', () => [O.ten, O.dia].forEach(gian));
+}
+</script>
+</body>
+</html>
