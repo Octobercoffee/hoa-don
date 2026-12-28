@@ -48,9 +48,8 @@ button:focus-visible{outline:3px solid var(--chinh);outline-offset:3px;border-ra
 #xong svg{display:block;width:64px;height:64px;margin:10px 0 18px;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #xong circle{fill:var(--chinh)}#xong path{stroke:var(--tren);stroke-width:5;stroke-dasharray:44;animation:ve .45s .1s ease-out backwards}
 @keyframes ve{from{stroke-dashoffset:44}}
-#xong h1{margin-bottom:8px}
-#xong p{margin:0;overflow-wrap:anywhere}
-dl{margin:24px 0 0;border-top:1px solid var(--vien)}
+#xong h1{margin-bottom:20px}
+dl{margin:0;border-top:1px solid var(--vien)}
 dl div{padding:11px 0;border-bottom:1px solid var(--vien)}
 dt{font-size:14px;color:var(--nhat)}dd{margin:1px 0 0;font-weight:600;overflow-wrap:anywhere}
 #sua{width:100%;min-height:52px;margin-top:24px;border:1.5px solid var(--vien);border-radius:12px;background:none;font-weight:600;cursor:pointer}
@@ -83,7 +82,6 @@ dt{font-size:14px;color:var(--nhat)}dd{margin:1px 0 0;font-weight:600;overflow-w
 <main id="xong" hidden>
   <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33.5 28.5 43 46 24"/></svg>
   <h1 tabindex="-1">Đã gửi</h1>
-  <p id="loi-xong"></p>
   <dl id="tom"></dl>
   <button type="button" id="sua">Sửa thông tin</button>
 </main>
@@ -184,7 +182,7 @@ $('phieu').addEventListener('submit', async (e) => {
   const k = await gui(Object.assign({ ma: maGui, sua: suaLai, web: $('phieu').web.value }, d));
   $('done').classList.remove('dang'); $('chu-done').textContent = 'Done';
   if (!k || !k.ok) { $('nhan-gui').textContent = k && k.loi === 'mang' ? 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm Done lần nữa.' : 'Quán chưa nhận được. Bạn thử lại sau ít phút, hoặc đưa màn hình này cho thu ngân.'; return; }
-  maGui = ''; $('loi-xong').textContent = 'Hóa đơn sẽ được gửi về ' + d.email + '.';
+  maGui = '';
   $('tom').replaceChildren(...[['Số bill', d.bill], ['Mã số thuế', d.mst], ['Tên đơn vị', d.ten], ['Địa chỉ', d.diaChi]].map(([a, b]) => { const o = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; o.append(t, v); return o; }));
   $('khach').hidden = true; $('xong').hidden = false; scrollTo(0, 0); $('xong').querySelector('h1').focus();
 });
