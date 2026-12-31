@@ -3,6 +3,7 @@
 Khách quét mã QR, gõ mã số thuế, bấm kính lúp là tên và địa chỉ tự hiện ra. Khách điền thêm email và số bill rồi bấm Done. Thông tin về thẳng mail của quán, số bill nằm ngay ở tiêu đề.
 
 - `index.html`: trang khách mở. Dòng `MAY_CHU` ở đầu phần mã là link gửi mail; để trống là bản xem thử.
+- `bill-mau.webp`: ảnh bill mẫu nằm trên ô Số bill, khoanh sẵn chỗ có số. Đổi mẫu bill thì thay ảnh này.
 - `may-chu/Ma.gs`: phần gửi mail, chạy trong tài khoản Google của quán.
 - `cong-cu/kt.cjs`: bộ thử, chạy `node cong-cu/kt.cjs`.
 
@@ -18,7 +19,8 @@ Sửa `Ma.gs` về sau thì vào **Triển khai**, **Quản lý các tùy chọn
 ## Gắn đúng đơn
 
 - Mã QR dán cố định: khách tự gõ số bill, không có số thì không gửi được.
-- Link thêm `?bill=00123` thì ô số bill điền sẵn. Phần mềm bán hàng in được mã QR theo từng bill thì dùng cách này, khách khỏi gõ.
+- Số bill có dạng `HD271226-0078`: HD, ngày tháng năm, số thứ tự. Khách gõ thiếu HD, thiếu gạch hay chữ thường thì trang tự sửa. Số không đúng dạng thì trang nhắc xem lại một lần, khách bấm Done lần nữa vẫn gửi được. Quán đổi cách đánh số thì sửa hàm `xetBill` trong `index.html`.
+- Link thêm `?bill=HD271226-0078` thì ô số bill điền sẵn. Phần mềm bán hàng in được mã QR theo từng bill thì dùng cách này, khách khỏi gõ.
 
 ## Nguồn tra mã số thuế
 

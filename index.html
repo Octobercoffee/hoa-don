@@ -31,6 +31,7 @@ input:focus,textarea:focus{border-color:var(--chinh);background:var(--nen);box-s
 .moi textarea{animation:moi .9s ease-out}
 @keyframes moi{from{background:color-mix(in srgb,var(--chinh) 24%,var(--o))}}
 .tim{position:relative}
+#mau{display:block;width:100%;height:auto;margin:0 0 8px;border:1px solid var(--vien);border-radius:12px}
 #mst{padding-right:66px;font-size:20px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 #tim{position:absolute;right:5px;top:5px;bottom:5px;width:52px;padding:0;border:0;border-radius:9px;background:var(--chinh);color:var(--tren);cursor:pointer;touch-action:manipulation;transition:background .15s,transform .1s}
 #tim svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
@@ -72,7 +73,7 @@ dt{font-size:14px;color:var(--nhat)}dd{margin:1px 0 0;font-weight:600;overflow-w
     <div class="o" id="o-ten"><label for="ten">Tên đơn vị</label><textarea id="ten" name="ten" rows="1" autocomplete="organization" maxlength="300" aria-describedby="nhan-ten"></textarea><p class="nhan" id="nhan-ten" role="alert"></p></div>
     <div class="o" id="o-dia"><label for="dia">Địa chỉ</label><textarea id="dia" name="dia" rows="1" autocomplete="off" maxlength="500" aria-describedby="nhan-dia"></textarea><p class="nhan" id="nhan-dia" role="alert"></p></div>
     <div class="o" id="o-email"><label for="email">Email nhận hóa đơn</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-describedby="nhan-email"><p class="nhan" id="nhan-email" role="alert"></p></div>
-    <div class="o" id="o-bill"><label for="bill">Số bill</label><input id="bill" name="bill" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="40" aria-describedby="nhan-bill"><p class="nhan" id="nhan-bill">Số in trên bill của bạn, để quán xuất đúng đơn.</p></div>
+    <div class="o" id="o-bill"><label for="bill">Số bill</label><img id="mau" src="bill-mau.webp" width="1200" height="689" decoding="async" alt="Tờ bill mẫu: số bill nằm ngay dưới chữ HÓA ĐƠN BÁN HÀNG, ví dụ HD271226-0078."><input id="bill" name="bill" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="40" aria-describedby="nhan-bill"><p class="nhan" id="nhan-bill">Số trong khung đỏ như hình, để quán xuất đúng đơn.</p></div>
     <input class="bay" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" id="done"><span class="quay"></span><span id="chu-done">Done</span></button>
     <p class="nhan" id="nhan-gui" role="alert"></p>
@@ -155,6 +156,14 @@ function gocMail(v) { // gmial.com -> gmail.com
 }
 const laMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
+/** Số bill của quán: HD, ngày tháng năm, số thứ tự (HD271226-0078). Khách gõ thiếu HD, thiếu gạch, chữ thường đều tự sửa thành đúng kiểu. */
+function xetBill(s) {
+  const tho = s.replace(/\s+/g, ' ').trim(), m = /(?:^|\D)(\d\d)(\d\d)(\d\d)(\d{4})(?!\d)/.exec(tho.replace(/[\s.,:_\/\\\-\u2010-\u2015]/g, '')); if (!m) return { ma: tho, dung: false };
+  const [, n, t, nam, stt] = m, ngay = new Date(2000 + +nam, t - 1, +n), cu = (Date.now() - ngay) / 864e5;
+  return ngay.getDate() === +n && ngay.getMonth() === t - 1 && cu > -1 && cu < 400 ? { ma: `HD${n}${t}${nam}-${stt}`, dung: true } : { ma: tho, dung: false };
+}
+let billLa = ''; // số lạ mà khách đã được nhắc xem lại một lần
+
 function soat() {
   const x = xet(O.mst.value), v = {}; for (const i in O) v[i] = O[i].value.replace(/\s+/g, ' ').trim();
   const L = [];
@@ -162,7 +171,9 @@ function soat() {
   if (!v.ten) L.push(['ten', 'Bạn điền tên đơn vị nhé.']);
   if (!v.dia) L.push(['dia', 'Bạn điền địa chỉ nhé.']);
   if (!laMail(v.email)) L.push(['email', v.email ? 'Email chưa đúng, bạn xem lại giúp.' : 'Bạn điền email để nhận hóa đơn.']);
+  const b = xetBill(v.bill); v.bill = b.ma;
   if (!v.bill) L.push(['bill', 'Bạn điền số bill để quán xuất đúng đơn.']);
+  else if (!b.dung && billLa !== v.bill) { billLa = v.bill; L.push(['bill', 'Số bill có dạng HD271226-0078 như hình. Bạn xem lại giúp, nếu đúng rồi thì bấm Done lần nữa.']); }
   for (const i in O) { const l = L.find((a) => a[0] === i); if (l) nhan(i, l[1], true); else if (i !== 'mst' || $('o-mst').classList.contains('hong')) nhan(i); }
   if (L.length) { O[L[0][0]].focus(); return null; }
   return { mst: x.ma, ten: v.ten, diaChi: v.dia, email: v.email, bill: v.bill };
@@ -194,8 +205,10 @@ for (const i of ['ten', 'dia']) { O[i].addEventListener('input', () => gian(O[i]
 for (const i of ['ten', 'dia', 'email', 'bill']) O[i].addEventListener('input', () => $('o-' + i).classList.contains('hong') && nhan(i));
 O.email.addEventListener('blur', () => { const v = O.email.value.trim(), g = laMail(v) && gocMail(v); if (!g) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.onclick = () => { O.email.value = g; nhan('email'); O.bill.focus(); }; $('nhan-email').replaceChildren('Có phải bạn muốn ghi ', b, '?'); });
 
-// Link có sẵn số bill (?bill=00123) thì điền luôn cho khách
-const b0 = new URLSearchParams(location.search).get('bill'); if (b0) O.bill.value = b0.slice(0, 40);
+O.bill.addEventListener('blur', () => { const b = xetBill(O.bill.value); if (b.dung) O.bill.value = b.ma; });
+
+// Link có sẵn số bill (?bill=HD271226-0078) thì điền luôn cho khách
+const b0 = new URLSearchParams(location.search).get('bill'); if (b0) O.bill.value = xetBill(b0.slice(0, 40)).ma;
 $('thu').hidden = !THU; addEventListener('resize', () => [O.ten, O.dia].forEach(gian));
 }
 </script>
