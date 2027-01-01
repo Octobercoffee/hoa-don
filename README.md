@@ -19,8 +19,8 @@ Sửa `Ma.gs` về sau thì vào **Triển khai**, **Quản lý các tùy chọn
 ## Gắn đúng đơn
 
 - Mã QR dán cố định: khách tự gõ số bill, không có số thì không gửi được.
-- Số bill có dạng `HD271226-0078`: HD, ngày tháng năm, số thứ tự. Khách gõ thiếu HD, thiếu gạch hay chữ thường thì trang tự sửa. Số không đúng dạng thì trang nhắc xem lại một lần, khách bấm Done lần nữa vẫn gửi được. Quán đổi cách đánh số thì sửa hàm `xetBill` trong `index.html`.
-- Link thêm `?bill=HD271226-0078` thì ô số bill điền sẵn. Phần mềm bán hàng in được mã QR theo từng bill thì dùng cách này, khách khỏi gõ.
+- Số bill có dạng `HDxxxxxx-xxxx`: HD, sáu số ngày tháng năm, gạch, bốn số thứ tự. Khách gõ thiếu HD, thiếu gạch hay chữ thường thì trang tự sửa. Số không đúng dạng thì trang nhắc xem lại một lần, khách bấm Done lần nữa vẫn gửi được. Quán đổi cách đánh số thì sửa hàm `xetBill` trong `index.html`.
+- Link thêm `?bill=HDxxxxxx-xxxx` (số thật của bill đó) thì ô số bill điền sẵn. Phần mềm bán hàng in được mã QR theo từng bill thì dùng cách này, khách khỏi gõ.
 
 ## Nguồn tra mã số thuế
 
